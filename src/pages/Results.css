@@ -1,0 +1,308 @@
+
+.results-wrapper {
+    padding: 20px;
+    font-family: sans-serif;
+    background-color: #fff;
+  }
+  
+  .results-header {
+    position: relative;
+    color: white;
+    padding: 30px;
+    text-align: center;
+    border-radius: 10px;
+    margin-bottom: 40px;
+    background-image: url('/public/images/1.png.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow: hidden;
+  }
+  
+  .results-header::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.5); /* тъмен overlay за по-добър текстов контраст */
+    z-index: 0;
+    border-radius: 10px;
+  }
+  
+  .results-header h2,
+  .results-header p,
+  .results-header button {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .results-header h2,
+  .results-header p,
+  .results-header button {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .results-header h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  
+  .results-header p {
+    font-size: 16px;
+    margin-bottom: 20px;
+  }
+  
+  .results-header button {
+    background-color: white;
+    color: #444;
+    padding: 10px 20px;
+    border: 1px solid white;
+    border-radius: 8px;
+    cursor: pointer;
+  }
+  
+  .results-content {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+  
+  .routine-box {
+    width: 30%;
+    background-color: #eaf6fe;
+    padding: 20px;
+    border-radius: 12px;
+  }
+  
+  .product-slider {
+    width: 70%;
+  }
+  
+  .product-card {
+    background-color: #fff;
+    border-radius: 16px;
+    padding: 16px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    min-height: 420px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    margin: 10px;
+  }
+  
+  .product-image {
+    height: 220px;
+    object-fit: contain;
+    margin-bottom: 12px;
+  }
+  
+  .product-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    min-height: 40px;
+  }
+  
+  .product-description {
+    font-size: 14px;
+    color: #666;
+    min-height: 40px;
+  }
+  
+  .price-wishlist {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+  
+  
+  .wishlist-inline {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #e63946;
+    cursor: pointer;
+  }
+  
+/* HERO */
+.hero {
+    background-image:url('/public/images/1.png.jpg');
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 12px;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+  }
+  
+  .outline-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    border: 2px solid white;
+    background: transparent;
+    color: white;
+    border-radius: 10px;
+    cursor: pointer;
+  }
+  
+  /* MAIN WRAPPER */
+  .content-row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px;
+    flex-wrap: wrap;
+  }
+  
+  /* LEFT TEXT BOX */
+  .routine-box {
+    background: #e6f0f8;
+    padding: 24px;
+    border-radius: 16px;
+    width: 300px;
+    flex-shrink: 0;
+    align-self: flex-start;
+  }
+  
+  /* SLIDER AREA */
+  .slider-box {
+    flex: 1;
+    min-width: 300px;
+    max-width: 800px;
+    position: relative;
+  }
+  
+  /* SLIDER MARGIN FIX */
+  .slick-slide > div {
+    margin: 0 5px; 
+    display: flex;
+    justify-content: center;
+  }
+  
+  
+  /* PRODUCT CARD */
+  .product-card {
+    background: white;
+    border-radius: 16px;
+    padding: 16px;
+    height: 100%;
+    max-height: 430px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    text-align: left;
+    transition: transform 0.3s ease;
+    max-width: 350px;
+    margin: 0 auto;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-4px);
+  }
+  
+  /* PRODUCT IMAGE */
+  .product-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 12px;
+    border-radius: 8px;
+  }
+  
+  /* TEXT */
+  .product-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  
+  .product-description {
+    font-size: 14px;
+    color: #666;
+    min-height: 60px;
+    flex-grow: 1;
+  }
+  
+  /* PRICE + HEART */
+  .bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 10px;
+  }
+  
+  .product-price {
+    font-weight: bold;
+    color: #000;
+  }
+  
+  .wishlist-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    color: #e63946;
+    cursor: pointer;
+  }
+  
+  /* SLIDER ARROWS */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    background: white;
+    border-radius: 50%;
+    width: 32px;
+    height: 32px;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+  
+  .arrow span {
+    font-size: 20px;
+  }
+  
+  .prev-arrow {
+    left: -20px;
+  }
+  
+  .next-arrow {
+    right: -20px;
+  }
+  
+  @media (max-width: 480px) {
+    .product-card {
+      padding: 12px;
+    }
+  
+    .product-title {
+      font-size: 14px;
+    }
+  
+    .product-description {
+      font-size: 13px;
+    }
+  
+    .product-price {
+      font-size: 16px;
+    }
+  
+    .wishlist-inline {
+      font-size: 18px;
+    }
+  
+    .product-image {
+      height: 180px;
+    }
+  }
+  
+  
