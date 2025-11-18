@@ -1,52 +1,57 @@
 import { useNavigate } from 'react-router-dom';
 import ProgressBar from '../components/ProgressBar';
 import './Question.css';
-import { FaTint, FaLeaf, FaWind, FaUndo, FaVolumeUp, FaMagic } from 'react-icons/fa';
 
 export default function Question3() {
   const navigate = useNavigate();
 
-  const handleAnswer = (answer) => {
-    localStorage.setItem('q3', answer);
+  const selectAnswer = (value) => {
+    localStorage.setItem("q3", value);
     navigate('/question/4');
   };
 
   return (
-    <div className="question-container">
+    <div className="question-wrapper">
       <ProgressBar step={3} />
-      <h2 className="question-title">What benefit do you look for in your hair products?</h2>
 
-      <button className="answer-button" onClick={() => handleAnswer('Anti-breakage')}>
-  <FaUndo style={{ marginRight: '10px' }} />
-  Anti-breakage
-</button>
+      <h2 className="question-title">
+        What benefit do you look<br />for in your hair products?
+      </h2>
 
-<button className="answer-button" onClick={() => handleAnswer('Hydration')}>
-  <FaTint style={{ marginRight: '10px' }} />
-  Hydration
-</button>
+      {/* ROW 1 */}
+      <div className="answers-row">
+        <button className="answer-btn" onClick={() => selectAnswer("Anti-breakage")}>
+          a. Anti-breakage
+        </button>
 
-<button className="answer-button" onClick={() => handleAnswer('Soothing dry scalp')}>
-  <FaLeaf style={{ marginRight: '10px' }} />
-  Soothing dry scalp
-</button>
+        <button className="answer-btn" onClick={() => selectAnswer("Hydration")}>
+          b. Hydration
+        </button>
 
-<button className="answer-button" onClick={() => handleAnswer('Repairs damage')}>
-  <FaUndo style={{ marginRight: '10px' }} />
-  Repairs the appearance of damaged hair
-</button>
+        <button className="answer-btn" onClick={() => selectAnswer("Soothing dry scalp")}>
+          c. Soothing dry scalp
+        </button>
 
-<button className="answer-button" onClick={() => handleAnswer('Volume')}>
-  <FaVolumeUp style={{ marginRight: '10px' }} />
-  Volume
-</button>
+        <button className="answer-btn" onClick={() => selectAnswer("Repair damage")}>
+          d. Repairs appearance of damaged hair
+        </button>
+      </div>
 
-<button className="answer-button" onClick={() => handleAnswer('Curl enhancing')}>
-  <FaMagic style={{ marginRight: '10px' }} />
-  Curl and coil enhancing
-</button>
+      {/* ROW 2 */}
+      <div className="answers-row">
+        <button className="answer-btn" onClick={() => selectAnswer("Volume")}>
+          e. Volume
+        </button>
 
-      <button className="back-button" onClick={() => navigate(-1)}>← Back</button>
+        <button className="answer-btn" onClick={() => selectAnswer("Curl enhancing")}>
+          f. Curl and coil enhancing
+        </button>
+      </div>
+
+      <div className="nav-row">
+        <button className="back-link" onClick={() => navigate(-1)}>Back</button>
+        <button className="next-btn" onClick={() => navigate('/question/4')}>Next question →</button>
+      </div>
     </div>
   );
 }

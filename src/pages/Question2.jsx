@@ -1,42 +1,35 @@
 import { useNavigate } from 'react-router-dom';
 import ProgressBar from '../components/ProgressBar';
-import './Question.css'; // използваме същите стилове за сега
-import {  FaSun, FaCalendarDay, FaCalendarAlt, FaClock, FaRegCalendarMinus } from 'react-icons/fa';
+import './Question.css';
 
 export default function Question2() {
   const navigate = useNavigate();
 
-  const handleAnswer = (answer) => {
-    localStorage.setItem('q2', answer); // Записваме отговора
-    navigate('/question/3'); // Отиваме към следващия въпрос
+  const selectAnswer = (value) => {
+    localStorage.setItem("q2", value);
+    navigate('/question/3');
   };
 
   return (
-    <div className="question-container">
+    <div className="question-wrapper">
       <ProgressBar step={2} />
-      <h2 className="question-title">How often do you wash your hair?</h2>
 
-      <button className="answer-button" onClick={() => handleAnswer('Daily')}>
-      <FaSun style={{ marginRight: '10px' }} />Daily
-      </button>
+      <h2 className="question-title">How often do you wash<br />your hair?</h2>
 
-      <button className="answer-button" onClick={() => handleAnswer('Every other day')}>
-      <FaCalendarDay style={{ marginRight: '10px' }} />Every other day
-      </button>
+      <div className="answers-row">
+        <button className="answer-btn" onClick={() => selectAnswer('Daily')}>a. Daily</button>
+        <button className="answer-btn" onClick={() => selectAnswer('Every other day')}>b. Every other day</button>
+        <button className="answer-btn" onClick={() => selectAnswer('Twice a week')}>c. Twice a week</button>
+        <button className="answer-btn" onClick={() => selectAnswer('Once a week')}>d. Once a week</button>
+        <button className="answer-btn" onClick={() => selectAnswer('Every two weeks')}>e. Every two weeks</button>
+      </div>
 
-        <button className="answer-button" onClick={() => handleAnswer('Twice a week')}>
-        <FaCalendarAlt style={{ marginRight: '10px' }} />Twice a week
+      <div className="nav-row">
+        <button className="back-link" onClick={() => navigate(-1)}>Back</button>
+        <button className="next-btn" onClick={() => navigate('/question/3')}>
+          Next question →
         </button>
-
-        <button className="answer-button" onClick={() => handleAnswer('Once a week')}>
-        <FaClock style={{ marginRight: '10px' }} />Once a week
-        </button>
-
-        <button className="answer-button" onClick={() => handleAnswer('Once every two weeks')}>
-        <FaRegCalendarMinus style={{ marginRight: '10px' }} />Once every two weeks
-        </button>
-
-        <button className="back-button" onClick={() => navigate(-1)}>← Back</button>
+      </div>
     </div>
   );
 }

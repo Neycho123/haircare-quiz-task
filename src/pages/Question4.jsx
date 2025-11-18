@@ -1,47 +1,49 @@
 import { useNavigate } from 'react-router-dom';
 import ProgressBar from '../components/ProgressBar';
 import './Question.css';
-import { FaCut, FaCloud, FaLeaf, FaBandAid, FaSitemap } from 'react-icons/fa';
 
 export default function Question4() {
   const navigate = useNavigate();
 
-  const handleAnswer = (answer) => {
-    localStorage.setItem('q4', answer);
+  const selectAnswer = (value) => {
+    localStorage.setItem("q4", value);
     navigate('/question/5');
   };
 
   return (
-    <div className="question-container">
+    <div className="question-wrapper">
       <ProgressBar step={4} />
-      <h2 className="question-title">Is there anything troubling you about your hair?</h2>
 
-      <button className="answer-button" onClick={() => handleAnswer('Breakage')}>
-        <FaCut style={{ marginRight: '10px' }} />
-        Breakage
-      </button>
+      <h2 className="question-title">
+        Is there anything troubling<br />you about your hair?
+      </h2>
 
-      <button className="answer-button" onClick={() => handleAnswer('Frizz')}>
-        <FaCloud style={{ marginRight: '10px' }} />
-        Frizz
-      </button>
+      {/* ROW 1 */}
+      <div className="answers-row">
+        <button className="answer-btn" onClick={() => selectAnswer("Breakage")}>
+          a. Breakage
+        </button>
 
-      <button className="answer-button" onClick={() => handleAnswer('Scalp dryness')}>
-        <FaLeaf style={{ marginRight: '10px' }} />
-        Scalp dryness
-      </button>
+        <button className="answer-btn" onClick={() => selectAnswer("Frizz")}>
+          b. Frizz
+        </button>
 
-      <button className="answer-button" onClick={() => handleAnswer('Damage')}>
-        <FaBandAid style={{ marginRight: '10px' }} />
-        Damage
-      </button>
+        <button className="answer-btn" onClick={() => selectAnswer("Scalp dryness")}>
+          c. Scalp dryness
+        </button>
 
-      <button className="answer-button" onClick={() => handleAnswer('Tangling')}>
-        <FaSitemap style={{ marginRight: '10px' }} />
-        Tangling
-      </button>
+        <button className="answer-btn" onClick={() => selectAnswer("Damage")}>
+          d. Damage
+        </button>
+        <button className="answer-btn" onClick={() => selectAnswer("Tangling")}>
+          e. Tangling
+        </button>
+      </div>
 
-      <button className="back-button" onClick={() => navigate(-1)}>← Back</button>
+      <div className="nav-row">
+        <button className="back-link" onClick={() => navigate(-1)}>Back</button>
+        <button className="next-btn" onClick={() => navigate('/question/5')}>Next question →</button>
+      </div>
     </div>
   );
 }
